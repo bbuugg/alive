@@ -9,7 +9,7 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
-        const { name: newName, email: newEmail, enable_notification } = await request.json();
+        const { name: newName, email: newEmail, enable_notification, emergency_contact_email: newEmergencyContactEmail } = await request.json();
 
         const updatedUser = await prisma.user.update({
             where: {
@@ -18,7 +18,8 @@ export async function POST(request: Request) {
             data: {
                 name: newName || null,
                 email: newEmail || null,
-                enable_notification: enable_notification ? true : false
+                enable_notification: enable_notification ? true : false,
+                emergency_contact_email: newEmergencyContactEmail || null,
             }
         });
 

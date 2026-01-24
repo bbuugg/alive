@@ -42,6 +42,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (session.email !== undefined) token.email = session.email;
         if (session.enable_notification !== undefined)
           token.enable_notification = session.enable_notification;
+        if (session.emergency_contact_email !== undefined)
+          token.emergency_contact_email = session.emergency_contact_email;
       }
 
       // 如果是首次登录，从数据库加载初始信息
@@ -68,6 +70,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         session.user.name = token.name;
         session.user.email = token.email;
         session.user.enable_notification = token.enable_notification;
+        session.user.emergency_contact_email = token.emergency_contact_email;
       }
       return session;
     },

@@ -1,4 +1,4 @@
-.PHONY:push deploy
+.PHONY:push deploy init
 
 all: push deploy
 
@@ -11,6 +11,8 @@ push:
 	@git commit -m "update"
 	@git push
 
-# npx prisma migrate dev --name init
-# npx prisma generate
-# npx prisma studio --config ./prisma.config.ts
+init:
+	npx prisma migrate dev --name init
+	npx prisma generate
+
+# 	npx prisma studio --config ./prisma.config.ts

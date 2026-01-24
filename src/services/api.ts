@@ -20,7 +20,7 @@ export const userService = {
         const response = await api.post('/user/checkin');
         return response.data;
     },
-    updateSettings: async (settings: { name: string; email: string; enable_notification: number }) => {
+    updateSettings: async (settings: { name: string; email: string; enable_notification: number; emergency_contact_email: string }) => {
         const response = await api.post('/user/settings', settings);
         return response.data;
     },

@@ -9,12 +9,14 @@ declare module "next-auth" {
             /** The user's postal address. */
             id: string
             enable_notification?: boolean | number
+            emergency_contact_email?: string
         } & DefaultSession["user"]
     }
 
     interface User {
         id?: string
         enable_notification?: boolean | number
+        emergency_contact_email?: string
     }
 }
 
@@ -24,5 +26,6 @@ declare module "next-auth/jwt" {
         /** OpenID ID Token */
         localId?: number | string
         enable_notification?: boolean | number
+        emergency_contact_email?: string
     }
 }

@@ -36,10 +36,9 @@ export function initCronJobs() {
             // SQL 逻辑: HAVING MAX(check_in_date) = DATE('now', '-3 days')
             const aliveAlertUsers = await prisma.user.findMany({
                 where: {
-                    enable_notification: true,
                     AND: [
-                        { email: { not: null } },
-                        { email: { not: '' } }
+                        { emergency_contact_email: { not: null } },
+                        { emergency_contact_email: { not: '' } }
                     ],
                     check_ins: {
                         some: {
@@ -58,15 +57,15 @@ export function initCronJobs() {
                 select: {
                     id: true,
                     name: true,
-                    email: true
+                    emergency_contact_email: true
                 }
             });
 
             console.log(`Found ${aliveAlertUsers.length} users for 72h alive status alert.`);
 
             for (const user of aliveAlertUsers) {
-                if (user.email) {
-                    await sendAliveStatusAlert(user.email, user.name || 'User');
+                if (user.emergency_contact_email) {
+                    await sendAliveStatusAlert(user.emergency_contact_email, user.name || 'User');
                 }
             }
 

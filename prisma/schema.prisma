@@ -14,13 +14,14 @@ datasource db {
 }
 
 model User {
-  id                  Int        @id @default(autoincrement())
-  uuid                String     @unique
-  name                String?
-  email               String?     @unique
-  enable_notification Boolean    @default(true)
-  created_at          DateTime   @default(now())
-  check_ins           CheckIns[]
+  id                      Int        @id @default(autoincrement())
+  uuid                    String     @unique
+  name                    String?
+  email                   String?     @unique
+  emergency_contact_email String?
+  enable_notification     Boolean    @default(true)
+  created_at              DateTime   @default(now())
+  check_ins               CheckIns[]
 
   @@map("users")
 }

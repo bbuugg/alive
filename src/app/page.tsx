@@ -42,6 +42,7 @@ export default function Home() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [settingsName, setSettingsName] = useState(session?.user?.name || "");
   const [settingsEmail, setSettingsEmail] = useState(session?.user?.email || "");
+  const [settingsEmergencyContactEmail, setSettingsEmergencyContactEmail] = useState(session?.user?.emergency_contact_email || "");
   const [settingsEnableNotification, setSettingsEnableNotification] = useState(
     !!session?.user?.enable_notification,
   );
@@ -55,6 +56,7 @@ export default function Home() {
     if (session?.user) {
       setSettingsName(session.user.name || "");
       setSettingsEmail(session.user.email || "");
+      setSettingsEmergencyContactEmail(session.user.emergency_contact_email || "");
       setSettingsEnableNotification(!!session.user.enable_notification);
     }
   }, [session]);
@@ -143,6 +145,7 @@ export default function Home() {
         name: settingsName,
         email: settingsEmail,
         enable_notification: settingsEnableNotification ? 1 : 0,
+        emergency_contact_email: settingsEmergencyContactEmail,
       });
 
       // 更新本地 NextAuth session
@@ -150,6 +153,7 @@ export default function Home() {
         name: settingsName,
         email: settingsEmail,
         enable_notification: settingsEnableNotification,
+        emergency_contact_email: settingsEmergencyContactEmail,
       });
 
       handleUpdateUser(data.user);
@@ -228,6 +232,20 @@ export default function Home() {
                       placeholder="example@mail.com"
                       value={settingsEmail}
                       onChange={(e) => setSettingsEmail(e.target.value)}
+                      className="col-span-3"
+                    />
+                  </div>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="emergency_contact_email" className="text-right">
+                      紧急联系邮箱
+                    </Label>
+                    <Input
+                      autoComplete="off"
+                      id="emergency_contact_email"
+                      type="email"
+                      placeholder="example@mail.com"
+                      value={settingsEmergencyContactEmail}
+                      onChange={(e) => setSettingsEmergencyContactEmail(e.target.value)}
                       className="col-span-3"
                     />
                   </div>
