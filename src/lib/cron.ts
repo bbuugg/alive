@@ -7,7 +7,7 @@ export function initCronJobs() {
 
     // 每天早上 9:00 执行
     // 表达式: 分(0) 时(9) 日(*) 月(*) 周(*)
-    cron.schedule('0 9 * * *', async () => {
+    cron.schedule('0 10 * * *', async () => {
         console.log('Running daily check-in reminder task at 09:00 AM');
 
         try {

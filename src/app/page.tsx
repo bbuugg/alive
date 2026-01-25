@@ -210,7 +210,7 @@ export default function Home() {
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
                   <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="name" className="text-right">
+                    <Label htmlFor="name" className="text-left">
                       姓名
                     </Label>
                     <Input
@@ -222,7 +222,7 @@ export default function Home() {
                     />
                   </div>
                   <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="email" className="text-right">
+                    <Label htmlFor="email" className="text-left">
                       通知邮箱
                     </Label>
                     <Input
@@ -236,7 +236,7 @@ export default function Home() {
                     />
                   </div>
                   <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="emergency_contact_email" className="text-right">
+                    <Label htmlFor="emergency_contact_email" className="text-left">
                       紧急联系邮箱
                     </Label>
                     <Input
@@ -250,7 +250,7 @@ export default function Home() {
                     />
                   </div>
                   <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="notifications" className="text-right">
+                    <Label htmlFor="notifications" className="text-left">
                       启用通知
                     </Label>
                     <div className="col-span-3 flex items-center gap-2">
@@ -344,14 +344,14 @@ export default function Home() {
         </Card>
 
         {/* Admin Link */}
-        <div className="text-center pt-4">
+        {session?.user?.id == '1' && <div className="text-center pt-4">
           <a
             href="/admin"
             className="text-xs text-slate-400 hover:text-slate-600 transition-colors"
           >
             管理后台
           </a>
-        </div>
+        </div>}
       </div>
       <Toaster />
     </div>

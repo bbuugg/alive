@@ -47,11 +47,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
 
       // 如果是首次登录，从数据库加载初始信息
-      if (
-        token.localId &&
-        !token.enable_notification &&
-        token.enable_notification !== false
-      ) {
+      if (token.localId) {
         const localUser = await prisma.user.findUnique({
           where: { id: token.localId as number },
         });
@@ -59,6 +55,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           token.name = localUser.name;
           token.email = localUser.email;
           token.enable_notification = localUser.enable_notification;
+          token.emergency_contact_email = localUser.emergency_contact_email;
         }
       }
       return token;
