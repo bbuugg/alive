@@ -16,10 +16,43 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LogOut, Users, CalendarCheck, RefreshCcw, Trash2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
 
+interface User {
+    id: number;
+    name: string;
+    email?: string;
+    emergency_contact_email?: string;
+    created_at: string;
+    enable_notification: boolean;
+    _count?: {
+        check_ins: number;
+    };
+}
+
+interface Checkin {
+    id: number;
+    created_at: string;
+    check_in_date: string;
+    user?: {
+        name: string;
+    };
+}
+
+interface UsersResponse {
+    users: User[];
+    total: number;
+    totalPages: number;
+}
+
+interface CheckinsResponse {
+    checkins: Checkin[];
+    total: number;
+    totalPages: number;
+}
+
 export default function AdminDashboard() {
     const [stats, setStats] = useState({ userCount: 0, checkInCount: 0 });
-    const [usersData, setUsersData] = useState({ users: [], total: 0, totalPages: 0 });
-    const [checkinsData, setCheckinsData] = useState({ checkins: [], total: 0, totalPages: 0 });
+    const [usersData, setUsersData] = useState<UsersResponse>({ users: [], total: 0, totalPages: 0 });
+    const [checkinsData, setCheckinsData] = useState<CheckinsResponse>({ checkins: [], total: 0, totalPages: 0 });
 
     const [usersPage, setUsersPage] = useState(1);
     const [checkinsPage, setCheckinsPage] = useState(1);
@@ -39,7 +72,7 @@ export default function AdminDashboard() {
         }
     }, []);
 
-    const fetchUsers = useCallback(async (page: number) => {
+    const fetchUsers = useCallback(async (page: number): Promise<void> => {
         setIsLoading(true);
         try {
             const response = await fetch(`/api/admin/users?page=${page}&pageSize=${pageSize}`);
@@ -54,7 +87,7 @@ export default function AdminDashboard() {
         }
     }, []);
 
-    const fetchCheckins = useCallback(async (page: number) => {
+    const fetchCheckins = useCallback(async (page: number): Promise<void> => {
         setIsLoading(true);
         try {
             const response = await fetch(`/api/admin/checkins?page=${page}&pageSize=${pageSize}`);
@@ -234,6 +267,8 @@ export default function AdminDashboard() {
                                                 <TableHead className="w-[80px]">ID</TableHead>
                                                 <TableHead>用户名</TableHead>
                                                 <TableHead>通知邮箱</TableHead>
+                                                <TableHead>通知状态</TableHead>
+                                                <TableHead>紧急邮箱</TableHead>
                                                 <TableHead>注册时间</TableHead>
                                                 <TableHead>签到数</TableHead>
                                                 <TableHead className="text-right">操作</TableHead>
@@ -261,6 +296,18 @@ export default function AdminDashboard() {
                                                         <TableCell className="font-mono text-xs text-slate-400">#{user.id}</TableCell>
                                                         <TableCell className="font-bold text-slate-800">{user.name}</TableCell>
                                                         <TableCell className="text-slate-600">{user.email || <span className="text-slate-300 italic">未设置</span>}</TableCell>
+                                                        <TableCell className="text-center">
+                                                            {user.enable_notification ? (
+                                                                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-800">
+                                                                    ✓
+                                                                </span>
+                                                            ) : (
+                                                                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-800">
+                                                                    ✗
+                                                                </span>
+                                                            )}
+                                                        </TableCell>
+                                                        <TableCell className="text-slate-500 text-sm">{user.emergency_contact_email || <span className="text-slate-300 italic">未设置</span>}</TableCell>
                                                         <TableCell className="text-slate-500 text-sm">{new Date(user.created_at).toLocaleString('zh-CN')}</TableCell>
                                                         <TableCell>
                                                             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
