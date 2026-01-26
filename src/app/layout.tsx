@@ -1,6 +1,7 @@
 import { Providers } from "@/components/Providers";
 import type { Metadata } from "next";
 import "./globals.css";
+import Analytics from "@/components/Analytics";
 
 const systemFont = {
   sans: ["system-ui", "sans-serif"],
@@ -23,6 +24,7 @@ export default function RootLayout({
         style={{ fontFamily: systemFont.sans.join(", ") }}
         className={`antialiased`}
       >
+        <Analytics />
         <Providers>{children}</Providers>
       </body>
     </html>
