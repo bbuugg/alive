@@ -14,7 +14,7 @@ export const authConfig = {
             },
             token: `${process.env.PASSPORT_URL}/oauth/token`,
             userinfo: {
-                url: `${process.env.PASSPORT_URL}/api/v1/user/profile`,
+                url: `${process.env.PASSPORT_URL}/oauth/user/info`,
                 async request({ tokens, provider }: { tokens: any; provider: any }) {
                     const res = await fetch(provider.userinfo?.url!, {
                         headers: { Authorization: `Bearer ${tokens.access_token}` },
